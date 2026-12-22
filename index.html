@@ -570,7 +570,7 @@ h1, h2, h3 { font-family: var(--marca-tipografia-familia-titulares); font-weight
 .prosa ul, .prosa ol { padding-left: var(--marca-espaciado-5); margin: 0 0 var(--marca-espaciado-4); }
 .prosa li { margin-bottom: var(--marca-espaciado-1); }
 .prosa hr { border: 0; border-top: var(--marca-forma-borde-fino) solid var(--marca-borde-suave); margin: var(--marca-espaciado-8) 0; }
-.prosa code { font-family: var(--marca-tipografia-familia-mono); font-size: .86em; background: var(--marca-marca-suave); color: var(--marca-marca-sobre-suave); padding: 1px 6px; border-radius: var(--marca-forma-radio-sm); }
+.prosa code { overflow-wrap: anywhere; font-family: var(--marca-tipografia-familia-mono); font-size: .86em; background: var(--marca-marca-suave); color: var(--marca-marca-sobre-suave); padding: 1px 6px; border-radius: var(--marca-forma-radio-sm); }
 .prosa pre { background: var(--marca-consola-fondo); border: var(--marca-forma-borde-fino) solid var(--marca-consola-borde); border-radius: var(--marca-forma-radio-md); padding: var(--marca-espaciado-4); overflow-x: auto; margin: 0 0 var(--marca-espaciado-4); }
 .prosa pre code { background: none; color: var(--marca-consola-texto); padding: 0; font-size: var(--marca-tipografia-tamano-xs); }
 .prosa blockquote { margin: 0 0 var(--marca-espaciado-4); padding: var(--marca-espaciado-3) var(--marca-espaciado-4); background: var(--marca-marca-suave); color: var(--marca-marca-sobre-suave); border-radius: var(--marca-forma-radio-md); }
@@ -586,6 +586,7 @@ h1, h2, h3 { font-family: var(--marca-tipografia-familia-titulares); font-weight
 .prosa td { padding: var(--marca-espaciado-3); border-bottom: var(--marca-forma-borde-fino) solid var(--marca-borde-suave); vertical-align: top; }
 @media (max-width: 48rem) {
   .prosa .tabla { overflow: visible; }
+  .prosa td, .prosa th { overflow-wrap: anywhere; }
   .prosa table, .prosa tbody, .prosa tr, .prosa td { display: block; width: 100%; }
   .prosa thead { display: none; }
   .prosa tr { padding: var(--marca-espaciado-3) var(--marca-espaciado-4); margin-bottom: var(--marca-espaciado-3); background: var(--marca-fondo-elevado); border: var(--marca-forma-borde-fino) solid var(--marca-borde-suave); border-radius: var(--marca-forma-radio-md); }
