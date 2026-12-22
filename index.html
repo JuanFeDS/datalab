@@ -584,6 +584,18 @@ h1, h2, h3 { font-family: var(--marca-tipografia-familia-titulares); font-weight
 .prosa th, .prosa td { overflow-wrap: normal; word-break: normal; }
 .prosa td:first-child { min-width: 7.5rem; }
 .prosa td { padding: var(--marca-espaciado-3); border-bottom: var(--marca-forma-borde-fino) solid var(--marca-borde-suave); vertical-align: top; }
+@media (max-width: 48rem) {
+  .prosa .tabla { overflow: visible; }
+  .prosa table, .prosa tbody, .prosa tr, .prosa td { display: block; width: 100%; }
+  .prosa thead { display: none; }
+  .prosa tr { padding: var(--marca-espaciado-3) var(--marca-espaciado-4); margin-bottom: var(--marca-espaciado-3); background: var(--marca-fondo-elevado); border: var(--marca-forma-borde-fino) solid var(--marca-borde-suave); border-radius: var(--marca-forma-radio-md); }
+  .prosa td { padding: var(--marca-espaciado-1) 0; border: 0; min-width: 0; }
+  .prosa td:first-child { min-width: 0; padding-bottom: var(--marca-espaciado-2); font-weight: var(--marca-tipografia-peso-negrita); color: var(--marca-texto-principal); }
+  .prosa td[data-etiqueta]:not(:first-child)::before { content: attr(data-etiqueta); display: block; font-family: var(--marca-tipografia-familia-mono); font-size: var(--marca-tipografia-tamano-xs); letter-spacing: var(--marca-tipografia-espaciado-letras-etiqueta); text-transform: uppercase; color: var(--marca-texto-tenue); margin-top: var(--marca-espaciado-2); }
+  .prosa table.dos-columnas td:not(:first-child)::before { display: none; }
+  .prosa td.corta:not(:first-child) { display: flex; align-items: baseline; gap: var(--marca-espaciado-3); }
+  .prosa td.corta:not(:first-child)::before { margin-top: 0; min-width: 5.5rem; }
+}
 
 .pie { padding-block: var(--marca-espaciado-8); }
 
@@ -4363,6 +4375,17 @@ async function dibujarDiagramasVisibles() {
     console.warn('No se pudo dibujar el diagrama', error);
   }
 }
+
+document.querySelectorAll('.prosa table').forEach(tabla => {
+  const etiquetas = [...tabla.querySelectorAll('thead th')].map(celda => celda.textContent.trim());
+  tabla.classList.toggle('dos-columnas', etiquetas.length === 2);
+  tabla.querySelectorAll('tbody tr').forEach(fila => {
+    [...fila.children].forEach((celda, i) => {
+      if (etiquetas[i]) celda.dataset.etiqueta = etiquetas[i];
+      celda.classList.toggle('corta', celda.textContent.trim().length <= 14);
+    });
+  });
+});
 
 const barra = document.querySelector('.m-barra-app');
 const botonMenu = document.getElementById('menu');
