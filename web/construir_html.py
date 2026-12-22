@@ -8,10 +8,10 @@ from pathlib import Path
 
 import markdown
 
-RAIZ = Path(__file__).resolve().parent
+RAIZ = Path(__file__).resolve().parent.parent
 MARCA_DIST = Path(r"C:\Users\jmart\Documents\Proyectos\JuanFeDS\centro_control\marca\dist")
-SALIDA = RAIZ / "DataLab.html"
-SALIDA_MORADO = RAIZ / "DataLab-morado.html"
+SALIDA = RAIZ / "salida" / "DataLab.html"
+SALIDA_MORADO = RAIZ / "salida" / "DataLab-morado.html"
 HUE_MARCA = 295
 HUE_SENAL = 335
 SENAL_LIMA = """
@@ -57,27 +57,27 @@ class Pestana:
 
 PESTANAS = [
     Pestana(
-        "trainapp", "Trainapp", "Diagnóstico", RAIZ / "diagnostico" / "trainapp-2026-12-21.md",
+        "trainapp", "Trainapp", "Diagnóstico", RAIZ / "contenido" / "diagnosticos" / "trainapp-2026-12-21.md",
         "Trainapp (Vértice)",
         "Qué tan lista está hoy, qué falta para el primer cliente y qué deuda técnica pesa.",
         "Sirve para un piloto pequeño. La venta abierta espera a cerrar seguridad, legal, respaldo y alertas.",
         "--marca-estado-aviso",
     ),
     Pestana(
-        "camiones", "Camiones", "RFC", RAIZ / "Camiones" / "RFC-001-camiones.md",
+        "camiones", "Camiones", "RFC", RAIZ / "contenido" / "camiones" / "RFC-001-camiones.md",
         "Camiones",
         "Producto de gestión y facturación para dueños de 1 a 15 camiones en Colombia.",
         "El núcleo de la idea ya existe en el mercado. El plan propone validar con un piloto qué lo diferenciaría.",
     ),
     Pestana(
-        "worker", "Worker", "Diagnóstico", RAIZ / "diagnostico" / "worker-2026-12-22.md",
+        "worker", "Worker", "Diagnóstico", RAIZ / "contenido" / "diagnosticos" / "worker-2026-12-22.md",
         "Worker (fábrica de apps)",
         "El sistema que construye las apps con agentes, evaluado como motor general.",
         "Entrega mucho, pero hoy no sirve tal cual como motor general: seguridad y mantenimiento son sus puntos débiles.",
         "--marca-estado-aviso",
     ),
     Pestana(
-        "sistema", "Sistema de diagnóstico", "Borrador", RAIZ / "diagnostico" / "sistema.md",
+        "sistema", "Sistema de diagnóstico", "Borrador", RAIZ / "contenido" / "diagnosticos" / "sistema.md",
         "Sistema de diagnóstico",
         "Método reutilizable para evaluar cualquier app.",
         "Un plano técnico con rúbricas y un plano de negocio con un semáforo de 10 compuertas de venta.",
@@ -205,7 +205,7 @@ def construir_pagina(morado: bool = False) -> str:
 
 
 def main() -> None:
-    """Escribe DataLab.html, o la variante morada con --morado, junto a este script."""
+    """Escribe DataLab.html, o la variante morada con --morado, en salida/."""
     analizador = argparse.ArgumentParser()
     analizador.add_argument("--morado", action="store_true", help="genera DataLab-morado.html")
     argumentos = analizador.parse_args()
