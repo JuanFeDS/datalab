@@ -548,7 +548,7 @@ h1, h2, h3 { font-family: var(--marca-tipografia-familia-titulares); font-weight
 .bajada { max-width: var(--marca-layout-ancho-lectura); margin: 0; font-size: var(--marca-tipografia-tamano-lg); }
 
 .tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--marca-espaciado-4); padding-block: var(--marca-espaciado-6) var(--marca-espaciado-10); }
-.tarjetas .m-tarjeta { font: inherit; color: inherit; text-align: left; padding: var(--marca-espaciado-4); gap: var(--marca-espaciado-3); }
+.tarjetas .m-tarjeta { background: none; box-shadow: none; font: inherit; color: inherit; text-align: left; padding: var(--marca-espaciado-4); gap: var(--marca-espaciado-3); }
 .prosa-inicio { padding-block: var(--marca-espaciado-6) var(--marca-espaciado-10); }
 
 .documento { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: var(--marca-espaciado-10); padding-block: var(--marca-espaciado-10); }
@@ -570,10 +570,10 @@ h1, h2, h3 { font-family: var(--marca-tipografia-familia-titulares); font-weight
 .prosa ul, .prosa ol { padding-left: var(--marca-espaciado-5); margin: 0 0 var(--marca-espaciado-4); }
 .prosa li { margin-bottom: var(--marca-espaciado-1); }
 .prosa hr { border: 0; border-top: var(--marca-forma-borde-fino) solid var(--marca-borde-suave); margin: var(--marca-espaciado-8) 0; }
-.prosa code { overflow-wrap: anywhere; font-family: var(--marca-tipografia-familia-mono); font-size: .86em; background: var(--marca-marca-suave); color: var(--marca-marca-sobre-suave); padding: 1px 6px; border-radius: var(--marca-forma-radio-sm); }
+.prosa code { overflow-wrap: anywhere; font-family: var(--marca-tipografia-familia-mono); font-size: .86em; color: var(--marca-texto-principal); border: var(--marca-forma-borde-fino) solid var(--marca-borde-suave); padding: 0 5px; border-radius: var(--marca-forma-radio-sm); }
 .prosa pre { background: var(--marca-consola-fondo); border: var(--marca-forma-borde-fino) solid var(--marca-consola-borde); border-radius: var(--marca-forma-radio-md); padding: var(--marca-espaciado-4); overflow-x: auto; margin: 0 0 var(--marca-espaciado-4); }
 .prosa pre code { background: none; color: var(--marca-consola-texto); padding: 0; font-size: var(--marca-tipografia-tamano-xs); }
-.prosa blockquote { margin: 0 0 var(--marca-espaciado-4); padding: var(--marca-espaciado-3) var(--marca-espaciado-4); background: var(--marca-marca-suave); color: var(--marca-marca-sobre-suave); border-radius: var(--marca-forma-radio-md); }
+.prosa blockquote { margin: 0 0 var(--marca-espaciado-4); padding: var(--marca-espaciado-3) var(--marca-espaciado-4); color: var(--marca-texto-secundario); border: var(--marca-forma-borde-fino) solid var(--marca-borde-fuerte); border-radius: var(--marca-forma-radio-md); }
 .prosa blockquote p:last-child { margin-bottom: 0; }
 
 .sin-verificar { font-family: var(--marca-tipografia-familia-mono); font-size: var(--marca-tipografia-tamano-2xs); letter-spacing: var(--marca-tipografia-espaciado-letras-etiqueta); text-transform: uppercase; color: var(--marca-texto-tenue); white-space: nowrap; }
@@ -589,7 +589,7 @@ h1, h2, h3 { font-family: var(--marca-tipografia-familia-titulares); font-weight
   .prosa td, .prosa th { overflow-wrap: anywhere; }
   .prosa table, .prosa tbody, .prosa tr, .prosa td { display: block; width: 100%; }
   .prosa thead { display: none; }
-  .prosa tr { padding: var(--marca-espaciado-3) var(--marca-espaciado-4); margin-bottom: var(--marca-espaciado-3); background: var(--marca-fondo-elevado); border: var(--marca-forma-borde-fino) solid var(--marca-borde-suave); border-radius: var(--marca-forma-radio-md); }
+  .prosa tr { padding: var(--marca-espaciado-3) var(--marca-espaciado-4); margin-bottom: var(--marca-espaciado-3); background: none; border: var(--marca-forma-borde-fino) solid var(--marca-borde-suave); border-radius: var(--marca-forma-radio-md); }
   .prosa td { padding: var(--marca-espaciado-1) 0; border: 0; min-width: 0; }
   .prosa td:first-child { min-width: 0; padding-bottom: var(--marca-espaciado-2); font-weight: var(--marca-tipografia-peso-negrita); color: var(--marca-texto-principal); }
   .prosa td[data-etiqueta]:not(:first-child)::before { content: attr(data-etiqueta); display: block; font-family: var(--marca-tipografia-familia-mono); font-size: var(--marca-tipografia-tamano-xs); letter-spacing: var(--marca-tipografia-espaciado-letras-etiqueta); text-transform: uppercase; color: var(--marca-texto-tenue); margin-top: var(--marca-espaciado-2); }
