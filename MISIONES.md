@@ -10,4 +10,4 @@ Plan inicial de un producto de gestión y facturación para dueños de 1 a 15 ca
 Diagnóstico del worker que construye las apps, visto como motor general para todos los proyectos. Añade al sistema de diagnóstico un perfil para «fábrica de software».
 
 ## Modo de trabajo
-Una sesión de Claude por misión, en paralelo. La sesión orquestadora consolida los resultados en `DataLab.html`.
+Una sesión de Claude por misión, en paralelo. La sesión orquestadora consolida los resultados en `index.html`.
