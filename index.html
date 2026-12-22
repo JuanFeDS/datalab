@@ -529,6 +529,17 @@ body { margin: 0; color: var(--marca-texto-principal); font-family: var(--marca-
 .firma span { color: var(--marca-senal-sobre-ancla); }
 .m-barra-app .m-pestanas { flex: 1; overflow-x: auto; }
 .m-pestana { white-space: nowrap; }
+.menu-boton { display: none; }
+.menu-boton .ico-cerrar, .menu-boton[aria-expanded="true"] .ico-abrir { display: none; }
+.menu-boton[aria-expanded="true"] .ico-cerrar { display: block; }
+@media (max-width: 48rem) {
+  .m-barra-app { gap: var(--marca-espaciado-3); }
+  .menu-boton { display: inline-flex; }
+  .m-barra-app #modo { margin-left: auto; }
+  .m-barra-app .m-pestanas { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: var(--marca-espaciado-1); padding: var(--marca-espaciado-3) var(--marca-espaciado-4) var(--marca-espaciado-4); overflow: visible; background: var(--marca-fondo-ancla-barra); border-top: 1px solid color-mix(in oklab, var(--marca-texto-sobre-ancla) 18%, transparent); }
+  .m-barra-app.abierto .m-pestanas { display: flex; }
+  .m-barra-app .m-pestana { text-align: left; padding: var(--marca-espaciado-3) var(--marca-espaciado-4); }
+}
 
 h1, h2, h3 { font-family: var(--marca-tipografia-familia-titulares); font-weight: var(--marca-tipografia-peso-extranegrita); letter-spacing: var(--marca-tipografia-espaciado-letras-titular); line-height: var(--marca-tipografia-altura-linea-titulo); margin: 0; }
 
@@ -598,9 +609,13 @@ html.en-inicio .pie { display: none; }
 
 <header class="m-barra-app">
   <a class="firma" href="#inicio">🔬 Data<span>Lab</span></a>
-  <nav class="m-pestanas" aria-label="Secciones"><button class="m-pestana" data-pestana="inicio" aria-selected="true">Inicio</button><button class="m-pestana" data-pestana="trainapp" aria-selected="false">Trainapp</button><button class="m-pestana" data-pestana="camiones" aria-selected="false">Camiones</button><button class="m-pestana" data-pestana="worker" aria-selected="false">Worker</button><button class="m-pestana" data-pestana="sistema" aria-selected="false">Sistema de diagnóstico</button></nav>
+  <nav class="m-pestanas" id="secciones" aria-label="Secciones"><button class="m-pestana" data-pestana="inicio" aria-selected="true">Inicio</button><button class="m-pestana" data-pestana="trainapp" aria-selected="false">Trainapp</button><button class="m-pestana" data-pestana="camiones" aria-selected="false">Camiones</button><button class="m-pestana" data-pestana="worker" aria-selected="false">Worker</button><button class="m-pestana" data-pestana="sistema" aria-selected="false">Sistema de diagnóstico</button></nav>
   <button class="m-boton m-boton--circulo" id="modo" type="button" aria-label="Cambiar modo claro u oscuro">
     <svg class="m-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></svg>
+  </button>
+  <button class="m-boton m-boton--circulo menu-boton" id="menu" type="button" aria-label="Abrir el menú de secciones" aria-expanded="false" aria-controls="secciones">
+    <svg class="m-ico ico-abrir" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    <svg class="m-ico ico-cerrar" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
   </button>
 </header>
 
@@ -4349,7 +4364,18 @@ async function dibujarDiagramasVisibles() {
   }
 }
 
+const barra = document.querySelector('.m-barra-app');
+const botonMenu = document.getElementById('menu');
+
+function alternarMenu(abrir) {
+  const abierto = abrir ?? !barra.classList.contains('abierto');
+  barra.classList.toggle('abierto', abierto);
+  botonMenu.setAttribute('aria-expanded', String(abierto));
+  botonMenu.setAttribute('aria-label', abierto ? 'Cerrar el menú de secciones' : 'Abrir el menú de secciones');
+}
+
 function mostrar(id) {
+  alternarMenu(false);
   const destino = paneles.some(panel => panel.id === id) ? id : 'inicio';
   paneles.forEach(panel => { panel.hidden = panel.id !== destino; });
   pestanas.forEach(pestana => pestana.setAttribute('aria-selected', String(pestana.dataset.pestana === destino)));
@@ -4367,6 +4393,9 @@ document.querySelectorAll('[data-ir]').forEach(tarjeta => tarjeta.addEventListen
   mostrar(tarjeta.dataset.ir);
 }));
 document.querySelector('.firma').addEventListener('click', () => mostrar('inicio'));
+botonMenu.addEventListener('click', () => alternarMenu());
+document.addEventListener('keydown', evento => { if (evento.key === 'Escape') alternarMenu(false); });
+document.addEventListener('click', evento => { if (!barra.contains(evento.target)) alternarMenu(false); });
 document.getElementById('modo').addEventListener('click', () => {
   raiz.classList.toggle('dark');
   dibujarDiagramasVisibles();
