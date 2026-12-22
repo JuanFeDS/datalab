@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🔬 DataLab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>{{MARCA_CSS}}</style>
+<style>{{MARCA_COMPONENTES_CSS}}</style>
+<style>{{ESTILO_CSS}}</style>
+</head>
+<body class="m-fondo-vivo">
+
+<header class="m-barra-app">
+  <a class="firma" href="#inicio">🔬 Data<span>Lab</span></a>
+  <nav class="m-pestanas" aria-label="Secciones">{{PESTANAS}}</nav>
+  <button class="m-boton m-boton--circulo" id="modo" type="button" aria-label="Cambiar modo claro u oscuro">
+    <svg class="m-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></svg>
+  </button>
+</header>
+
+<main id="inicio" class="panel" role="tabpanel">
+  <section class="m-ancla portada">
+    <div class="m-ancho">
+      <span class="m-rotulo">🔬 Laboratorio de apps</span>
+      <h1>DataLab</h1>
+      <p class="m-texto-suave bajada">Espacio de trabajo. Reúne los proyectos en curso y el método con el que los diagnosticamos.</p>
+    </div>
+  </section>
+  <section class="m-ancho tarjetas">{{TARJETAS}}</section>
+</main>
+
+{{PANELES}}
+
+<footer class="m-ancho pie"><span class="m-rotulo">Generado el {{FECHA}} desde los documentos de DataLab</span></footer>
+
+<script>{{SCRIPT_JS}}</script>
+</body>
+</html>
